@@ -1,6 +1,5 @@
 package com.example.hotspotip
 
-import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Build
@@ -65,7 +64,6 @@ class MainActivity : Activity() {
             appendStatus("${if (result.success) "✓" else "✗"} ${result.message}")
             if (!result.success) return@start
 
-            // 热点接口创建需要一点时间，延迟后再接管 IP
             mainHandler.postDelayed({
                 if (RootShell.isRootAvailable) {
                     appendStatus("正在应用自定义 IP：${config.gateway}/${config.prefix} …")
@@ -78,7 +76,7 @@ class MainActivity : Activity() {
                     appendStatus(
                         "! 未 Root：热点已开启，但 IP 段仍是系统默认值。\n" +
                             "你输入的 ${config.gateway}/${config.prefix} 不会生效——" +
-                            "这是安卓系统权限限制，不是本工具的问题。"
+                            "这是安卓系统权限限制。"
                     )
                 }
             }, 3000)
@@ -121,14 +119,14 @@ class MainActivity : Activity() {
     private fun ensurePermissions() {
         val needed = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
-            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+            checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") != PackageManager.PERMISSION_GRANTED
         ) {
-            needed.add(Manifest.permission.ACCESS_FINE_LOCATION)
+            needed.add("android.permission.ACCESS_FINE_LOCATION")
         }
         if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.NEARBY_DEVICES) != PackageManager.PERMISSION_GRANTED
+            checkSelfPermission("android.permission.NEARBY_DEVICES") != PackageManager.PERMISSION_GRANTED
         ) {
-            needed.add(Manifest.permission.NEARBY_DEVICES)
+            needed.add("android.permission.NEARBY_DEVICES")
         }
         if (needed.isNotEmpty()) {
             requestPermissions(needed.toTypedArray(), 1001)
