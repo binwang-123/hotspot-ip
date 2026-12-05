@@ -9,9 +9,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
-      - run: gradle wrapper --gradle-version 8.7 && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build APK
+        run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          gradle wrapper --gradle-version 8.7
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: apk
