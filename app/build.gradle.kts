@@ -18,10 +18,6 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
         }
     }
 
@@ -34,6 +30,3 @@ android {
     }
 }
 
-// 不引入任何第三方库，保证在纯净 SDK 环境下也能编译
-dependencies {
-}
