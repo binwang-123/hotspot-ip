@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 使用系统自带 Material 主题，零第三方依赖 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF2962FF</item>
+        <item name="android:colorAccent">#FF2962FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
